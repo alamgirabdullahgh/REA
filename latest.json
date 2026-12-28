@@ -1,0 +1,381 @@
+{
+ "file": "app.apk",
+ "label": "test F-Droid",
+ "size": 12774751,
+ "sha256": "dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959",
+ "entries": 973,
+ "uncompressed": 25800078,
+ "groups": {
+  "Code (dex)": {
+   "files": 3,
+   "bytes": 8194095
+  },
+  "Resources": {
+   "files": 704,
+   "bytes": 2936757
+  },
+  "Other": {
+   "files": 19,
+   "bytes": 1259797
+  },
+  "Signing": {
+   "files": 147,
+   "bytes": 110388
+  },
+  "Assets": {
+   "files": 96,
+   "bytes": 68149
+  },
+  "Native libs (.so)": {
+   "files": 4,
+   "bytes": 37392
+  }
+ },
+ "biggest": [
+  [
+   "classes.dex",
+   3823763
+  ],
+  [
+   "classes2.dex",
+   3787527
+  ],
+  [
+   "resources.arsc",
+   2294768
+  ],
+  [
+   "org/bouncycastle/pqc/legacy/picnic/lowmcL5.bin.properties",
+   749257
+  ],
+  [
+   "classes3.dex",
+   582805
+  ],
+  [
+   "org/bouncycastle/pqc/legacy/picnic/lowmcL3.bin.properties",
+   348178
+  ],
+  [
+   "res/i5.png",
+   149904
+  ],
+  [
+   "org/bouncycastle/pqc/legacy/picnic/lowmcL1.bin.properties",
+   117380
+  ],
+  [
+   "res/_J.png",
+   84307
+  ],
+  [
+   "res/rM.png",
+   51061
+  ],
+  [
+   "assets/PublicSuffixDatabase.list",
+   42484
+  ],
+  [
+   "META-INF/CIARANG.SF",
+   39766
+  ],
+  [
+   "META-INF/MANIFEST.MF",
+   35699
+  ],
+  [
+   "res/aY.png",
+   17404
+  ],
+  [
+   "res/Ru.png",
+   12481
+  ]
+ ],
+ "frameworks": [
+  "Kotlin (runtime files present)"
+ ],
+ "abis": [
+  "arm64-v8a",
+  "armeabi-v7a",
+  "x86",
+  "x86_64"
+ ],
+ "so": [
+  "libandroidx.graphics.path.so"
+ ],
+ "signing_files": [
+  "META-INF/CIARANG.SF",
+  "META-INF/CIARANG.RSA"
+ ],
+ "readable_files": 551,
+ "media_files": 196,
+ "high_entropy_unknown": [],
+ "top_ext": [
+  [
+   ".xml",
+   524
+  ],
+  [
+   ".png",
+   183
+  ],
+  [
+   ".version",
+   110
+  ],
+  [
+   ".cvr",
+   85
+  ],
+  [
+   ".properties",
+   13
+  ],
+  [
+   ".txt",
+   8
+  ],
+  [
+   ".kotlin_builtins",
+   8
+  ],
+  [
+   ".so",
+   4
+  ],
+  [
+   ".kotlin_module",
+   4
+  ],
+  [
+   ".dex",
+   3
+  ]
+ ],
+ "secrets": [
+  {
+   "type": "Generic secret assignment",
+   "severity": "low",
+   "where": "META-INF/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/verification.properties",
+   "value": "TRBZ…**** (26 chars)",
+   "note": "Likely a false positive unless the value is real."
+  }
+ ],
+ "hosts": [
+  [
+   "logback.qos.ch",
+   10
+  ],
+  [
+   "keepandroidopen.org",
+   9
+  ],
+  [
+   "f-droid.org",
+   8
+  ],
+  [
+   "www.slf4j.org",
+   8
+  ],
+  [
+   "github.com",
+   7
+  ],
+  [
+   "liberapay.com",
+   4
+  ],
+  [
+   "opencollective.com",
+   4
+  ],
+  [
+   "android.googlesource.com",
+   4
+  ],
+  [
+   "example.org",
+   3
+  ],
+  [
+   "xml.org",
+   2
+  ],
+  [
+   "gitlab.com",
+   2
+  ],
+  [
+   "youtrack.jetbrains.com",
+   2
+  ],
+  [
+   "mirror.example.org",
+   2
+  ],
+  [
+   "newpipe.net",
+   2
+  ],
+  [
+   "fdroidorg6cooksyluodepej4erfctzk7rrjpjbbr6wx24jh3lqyfwyd.onion",
+   2
+  ],
+  [
+   "dotsrccccbidkzg7oc7oj4ugxrlfbt64qebyunxbrgqhxiwj3nl6vcad.onion",
+   2
+  ],
+  [
+   "ftpfaudev4triw2vxiwzf4334e3mynz7osqgtozhbc77fixncqzbyoyd.onion",
+   2
+  ],
+  [
+   "lysator7eknrfl47rlyxvgeamrv7ucefgrrlhk7rouv3sna25asetwid.onion",
+   2
+  ],
+  [
+   "mirror.ossplanetnyou5xifr6liw5vhzwc2g2fmmlohza25wwgnnaw65ytfsad.onion",
+   2
+  ],
+  [
+   "fdroid.tetaneutral.net",
+   2
+  ],
+  [
+   "ftp.agdsn.de",
+   2
+  ],
+  [
+   "ftp.fau.de",
+   2
+  ],
+  [
+   "ftp.gwdg.de",
+   2
+  ],
+  [
+   "ftp.lysator.liu.se",
+   2
+  ],
+  [
+   "mirror.cyberbits.eu",
+   2
+  ],
+  [
+   "mirror.eu.ossplanet.net",
+   2
+  ],
+  [
+   "mirror.fcix.net",
+   2
+  ],
+  [
+   "mirror.kumi.systems",
+   2
+  ],
+  [
+   "mirror.level66.services",
+   2
+  ],
+  [
+   "mirror.ossplanet.net",
+   2
+  ]
+ ],
+ "manifest": {
+  "package": "org.fdroid.fdroid",
+  "versionName": null,
+  "versionCode": null,
+  "minSdk": null,
+  "targetSdk": null,
+  "permissions": [
+   "android.permission.ACCESS_LOCAL_NETWORK",
+   "android.permission.ACCESS_NETWORK_STATE",
+   "android.permission.ACCESS_WIFI_STATE",
+   "android.permission.BLUETOOTH",
+   "android.permission.BLUETOOTH_ADMIN",
+   "android.permission.BLUETOOTH_ADVERTISE",
+   "android.permission.BLUETOOTH_CONNECT",
+   "android.permission.BLUETOOTH_SCAN",
+   "android.permission.CAMERA",
+   "android.permission.CHANGE_NETWORK_STATE",
+   "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+   "android.permission.CHANGE_WIFI_STATE",
+   "android.permission.ENFORCE_UPDATE_OWNERSHIP",
+   "android.permission.FOREGROUND_SERVICE",
+   "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
+   "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+   "android.permission.INTERNET",
+   "android.permission.MANAGE_EXTERNAL_STORAGE",
+   "android.permission.POST_NOTIFICATIONS",
+   "android.permission.QUERY_ALL_PACKAGES",
+   "android.permission.READ_EXTERNAL_STORAGE",
+   "android.permission.RECEIVE_BOOT_COMPLETED",
+   "android.permission.REQUEST_DELETE_PACKAGES",
+   "android.permission.REQUEST_INSTALL_PACKAGES",
+   "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+   "android.permission.WAKE_LOCK",
+   "android.permission.WRITE_EXTERNAL_STORAGE",
+   "android.permission.WRITE_SETTINGS",
+   "org.fdroid.fdroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+   "org.fdroid.fdroid.permission.UPDATE_REPOS"
+  ],
+  "debuggable": null,
+  "allowBackup": "true",
+  "cleartext": "true",
+  "exported": [
+   "activity: org.fdroid.ui.panic.PanicActivity",
+   "activity: org.fdroid.ui.panic.PanicResponderActivity",
+   "activity: org.fdroid.MainActivity"
+  ]
+ },
+ "jadx": {
+  "classes": 12488,
+  "short_name_classes": 15,
+  "top_packages": [
+   [
+    "androidx.compose",
+    4017
+   ],
+   [
+    "org.bouncycastle",
+    1776
+   ],
+   [
+    "kotlin.reflect",
+    1086
+   ],
+   [
+    "org.fdroid",
+    1082
+   ],
+   [
+    "io.ktor",
+    461
+   ],
+   [
+    "com.google",
+    372
+   ],
+   [
+    "kotlinx.coroutines",
+    350
+   ],
+   [
+    "androidx.core",
+    294
+   ],
+   [
+    "kotlinx.serialization",
+    245
+   ],
+   [
+    "ch.qos",
+    242
+   ]
+  ]
+ }
+}
