@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REA · APK বিশ্লেষণ</title>
+<style>
+:root{--bg:#0f1419;--card:#18202a;--fg:#e8edf2;--mut:#8b98a5;--ac:#3ecf8e;--bad:#ff6b6b;--warn:#ffc857;--bd:#2a3644}
+@media (prefers-color-scheme:light){:root{--bg:#f5f7fa;--card:#fff;--fg:#14202b;--mut:#5b6b7a;--bd:#dde3ea;--ac:#0a9b62}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,"Noto Sans Bengali",sans-serif;padding:max(14px,env(safe-area-inset-top)) 14px 40px}
+main{max-width:760px;margin:auto}h1{font-size:22px;margin:6px 0 2px}h2{font-size:16px;margin:0 0 8px}.sub{color:var(--mut);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit}
+button{padding:12px 16px;border:0;border-radius:10px;background:var(--ac);color:#06210f;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+button.sec{background:transparent;color:var(--fg);border:1px solid var(--bd)}button:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;margin-right:6px}
+.critical,.high{background:var(--bad);color:#fff}.medium{background:var(--warn);color:#222}.low{background:var(--bd);color:var(--fg)}
+.bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+ul{padding-left:20px;margin:6px 0}code{font-size:12.5px;word-break:break-all}#st{color:var(--mut);min-height:22px}
+.f{padding:8px 0;border-bottom:1px solid var(--bd)}.f:last-child{border:0}
+</style></head><body><main>
+<h1>REA · APK বিশ্লেষণ</h1>
+<p class="sub">নিজের অ্যাপের APK স্ট্যাটিক বিশ্লেষণ: গোপন তথ্য, পারমিশন, সাইজ, সুরক্ষা। অ্যাপ চালানো হয় না।</p>
+
+<div class="card"><h2>১. সংযোগ</h2>
+<label>GitHub টোকেন (শুধু এই ফোনে থাকে, শুধু api.github.com-এ যায়)</label>
+<div class="row"><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off"><button class="sec" id="eye" type="button">👁</button></div>
+<label>REA রিপো</label><input id="rea" value="alamgirabdullahgh/REA"></div>
+
+<div class="card"><h2>২. কোন APK</h2>
+<label>অ্যাপের রিপো</label><input id="app" value="alamgirabdullahgh/daily-ruqyah">
+<label>রিলিজ</label><div class="row"><select id="tag"><option value="">সর্বশেষ</option></select><button class="sec" id="ld" type="button">তালিকা আনুন</button></div>
+<label>অথবা ফোন/কম্পিউটার থেকে APK আপলোড (এটা দিলে বাকি সব উপেক্ষিত)</label><input id="file" type="file" accept=".apk,application/vnd.android.package-archive">
+<label>অথবা সরাসরি APK লিংক (ঐচ্ছিক; Play Store লিংক চলবে না)</label><input id="url" placeholder="https://…/app.apk">
+<button id="go">▶ বিশ্লেষণ শুরু</button> <button class="sec" id="last">শেষ রিপোর্ট দেখুন</button>
+<div id="st"></div></div>
+<div id="out"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), S=localStorage;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hs=n=>{for(const u of["B","KB","MB","GB"]){if(n<1024||u=="GB")return(u=="B"?n:n.toFixed(1))+" "+u;n/=1024}};
+try{$("tok").value=S.rea_tok||"";$("rea").value=S.rea_repo||$("rea").value;$("app").value=S.rea_app||$("app").value}catch(e){}
+$("eye").onclick=()=>{const t=$("tok");t.type=t.type=="password"?"text":"password";$("eye").textContent=t.type=="password"?"👁":"🙈"};
+const st=m=>$("st").textContent=m;
+async function gh(path,opt={}){const h={Accept:"application/vnd.github+json"};if($("tok").value)h.Authorization="Bearer "+$("tok").value.trim();
+  const r=await fetch("https://api.github.com"+path,{...opt,headers:{...h,...(opt.headers||{})}});return r}
+function save(){try{S.rea_tok=$("tok").value.trim();S.rea_repo=$("rea").value.trim();S.rea_app=$("app").value.trim()}catch(e){}}
+$("ld").onclick=async()=>{save();st("রিলিজ আনা হচ্ছে…");const r=await gh(`/repos/${$("app").value.trim()}/releases?per_page=15`);
+  if(!r.ok)return st("রিলিজ আনা যায়নি ("+r.status+")");const d=await r.json();
+  $("tag").innerHTML='<option value="">সর্বশেষ</option>'+d.filter(x=>x.assets.some(a=>a.name.endsWith(".apk"))).map(x=>`<option>${esc(x.tag_name)}</option>`).join("");st("")};
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+async function upload(rea,f){
+  let r=await gh(`/repos/${rea}/git/ref/heads/uploads`);
+  if(r.status==404){const m=await(await gh(`/repos/${rea}/git/ref/heads/main`)).json();
+    r=await gh(`/repos/${rea}/git/refs`,{method:"POST",body:JSON.stringify({ref:"refs/heads/uploads",sha:m.object.sha})});
+    if(!r.ok)throw new Error("uploads ব্রাঞ্চ বানানো যায়নি ("+r.status+"): টোকেনে Contents (read and write) অনুমতি লাগবে")}
+  const N=20*1024*1024,n=Math.ceil(f.size/N),dir="in/"+Date.now()+"/";
+  for(let i=0;i<n;i++){const content=await b64(f.slice(i*N,(i+1)*N));let code=0;
+    for(let t=1;t<=4;t++){st("আপলোড হচ্ছে… টুকরো "+(i+1)+"/"+n+" ("+hs(f.size)+")");
+      try{r=await gh(`/repos/${rea}/contents/${dir}part-${String(i).padStart(5,"0")}`,{method:"PUT",body:JSON.stringify({message:"upload apk part "+(i+1),branch:"uploads",content})});
+        code=r.status;if(r.ok||(t>1&&code==422)){code=0;break}
+        if(code==401||code==403||code==404)break}catch(e){code=-1}
+      await new Promise(z=>setTimeout(z,3000*t))}
+    if(code)throw new Error("আপলোড ব্যর্থ, টুকরো "+(i+1)+"/"+n+" ("+code+"): নেট ও টোকেনের অনুমতি দেখে আবার চেষ্টা করুন")}
+  return dir}
+$("go").onclick=async()=>{save();const rea=$("rea").value.trim();if(!$("tok").value)return st("আগে টোকেন দিন");
+  if(/play\.google\.com/.test($("url").value))return st("Play Store লিংক থেকে APK নামে না। APK ফাইল আপলোড করুন বা সরাসরি APK লিংক দিন।");
+  $("go").disabled=true;let apk_path="";const f=$("file").files[0];
+  if(f){try{apk_path=await upload(rea,f)}catch(e){$("go").disabled=false;return st(e.message)}}
+  st("ওয়ার্কফ্লো চালু করা হচ্ছে…");const t0=Date.now()-5000;
+  const r=await gh(`/repos/${rea}/actions/workflows/analyze.yml/dispatches`,{method:"POST",body:JSON.stringify({ref:"main",inputs:{repo:$("app").value.trim(),tag:$("tag").value,apk_url:$("url").value.trim(),apk_path,label:f?f.name:""}})});
+  if(r.status!=204){$("go").disabled=false;return st("চালু করা যায়নি ("+r.status+"): টোকেনে Actions (write) অনুমতি লাগবে")}
+  let run=null;for(let i=0;i<40&&!run;i++){await new Promise(r=>setTimeout(r,3000));const l=await(await gh(`/repos/${rea}/actions/workflows/analyze.yml/runs?event=workflow_dispatch&per_page=3`)).json();
+    run=(l.workflow_runs||[]).find(x=>new Date(x.created_at).getTime()>=t0)}
+  if(!run){$("go").disabled=false;return st("রান খুঁজে পাইনি, একটু পরে 'শেষ রিপোর্ট' চাপুন")}
+  for(let i=0;i<200;i++){const x=await(await gh(`/repos/${rea}/actions/runs/${run.id}`)).json();
+    st(`চলছে… (${Math.round((Date.now()-t0)/1000)} সেকেন্ড) · ${x.status}`);
+    if(x.status=="completed"){$("go").disabled=false;if(x.conclusion!="success")return st("ব্যর্থ: "+x.html_url);st("শেষ ✔");return show()}
+    await new Promise(r=>setTimeout(r,5000))}
+  $("go").disabled=false;st("অনেক সময় লাগছে, পরে 'শেষ রিপোর্ট' চাপুন")};
+$("last").onclick=()=>{save();show()};
+async function show(){const rea=$("rea").value.trim();st("রিপোর্ট আনা হচ্ছে…");
+  const r=await gh(`/repos/${rea}/contents/latest.json?ref=reports`,{headers:{Accept:"application/vnd.github.raw"}});
+  if(!r.ok)return st("রিপোর্ট নেই ("+r.status+")");const R=await r.json();st("");render(R)}
+function render(R){const m=R.manifest,tot=Object.values(R.groups).reduce((a,g)=>a+g.bytes,0)||1;
+  const fnd=[];(R.secrets||[]).forEach(s=>{if(["critical","high"].includes(s.severity))fnd.push(`<span class="pill ${s.severity}">${s.severity}</span>${esc(s.type)} · <code>${esc(s.where)}</code>`)});
+  if((R.secrets||[]).some(s=>s.severity=="medium"))fnd.push('<span class="pill medium">medium</span>Google/Firebase ওয়েব কী আছে (স্বাভাবিক), Cloud Console-এ সীমিত করে রাখুন');
+  if(m){if(m.allowBackup=="true")fnd.push('<span class="pill medium">medium</span>allowBackup চালু: adb দিয়ে ডেটা কপি করা যায়');
+    if(m.debuggable=="true")fnd.push('<span class="pill high">high</span>অ্যাপ debuggable');
+    if(m.exported.length)fnd.push(`<span class="pill low">info</span>${m.exported.length}টি এক্সপোর্টেড কম্পোনেন্ট`)}
+  if(R.readable_files>50&&!R.high_entropy_unknown.length)fnd.push(`<span class="pill medium">medium</span>${R.readable_files}টি ফাইল সবার পড়ার মতো (JS/HTML/JSON), কিছুই এনক্রিপ্টেড নয়`);
+  if(R.high_entropy_unknown.length)fnd.push(`<span class="pill low">info</span>${R.high_entropy_unknown.length}টি অজানা উচ্চ-এন্ট্রপি ফাইল (এনক্রিপ্টেড হতে পারে)`);
+  $("out").innerHTML=`<div class="card"><h2>${esc(R.label||R.file)}</h2><div class="sub">${hs(R.size)} · ${R.entries} ফাইল · ${esc(R.frameworks.join(", "))}</div>
+  ${m?`<div>প্যাকেজ <code>${esc(m.package)}</code> v${esc(m.versionName)} · minSdk ${m.minSdk} · targetSdk ${m.targetSdk}</div>`:""}</div>
+  <div class="card"><h2>মূল পর্যবেক্ষণ</h2>${fnd.map(f=>`<div class="f">${f}</div>`).join("")||"উল্লেখযোগ্য কিছু নেই"}</div>
+  <div class="card"><h2>সাইজ কোথায় যাচ্ছে</h2>${Object.entries(R.groups).map(([k,v])=>`<div class="f"><div>${esc(k)} · ${hs(v.bytes)}</div><div class="bar"><i style="width:${(v.bytes/tot*100).toFixed(1)}%"></i></div></div>`).join("")}
+  <h2 style="margin-top:12px">সবচেয়ে বড় ফাইল</h2><ul>${R.biggest.slice(0,8).map(([n,s])=>`<li><code>${esc(n)}</code> ${hs(s)}</li>`).join("")}</ul></div>
+  ${m?`<div class="card"><h2>পারমিশন (${m.permissions.length})</h2><ul>${m.permissions.map(p=>`<li><code>${esc(p)}</code></li>`).join("")}</ul></div>`:""}
+  ${R.secrets.length?`<div class="card"><h2>সন্দেহজনক গোপন মান (মাস্ক করা)</h2>${R.secrets.map(s=>`<div class="f"><span class="pill ${s.severity}">${s.severity}</span>${esc(s.type)}<br><code>${esc(s.where)} → ${esc(s.value)}</code></div>`).join("")}</div>`:""}
+  ${R.jadx?`<div class="card"><h2>কোড</h2>${R.jadx.classes}টি ক্লাস, ${R.jadx.short_name_classes}টির নাম ১-২ অক্ষরের</div>`:""}
+  <div class="card"><h2>অ্যাপ যেসব হোস্টের সাথে যোগাযোগ করে</h2><ul>${R.hosts.slice(0,12).map(([h,c])=>`<li><code>${esc(h)}</code> (${c})</li>`).join("")}</ul></div>`}
+if("serviceWorker"in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
