@@ -1,380 +1,370 @@
 {
  "file": "app.apk",
- "label": "test F-Droid",
- "size": 12774751,
- "sha256": "dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959",
- "entries": 973,
- "uncompressed": 25800078,
+ "label": "Notepad-simple-notes_1.46.0_apkcube.apk",
+ "size": 7664394,
+ "sha256": "18db6aad8ec63366e5e14cfb826bf001ec70b7af53e58a76eb784d57e2ab6913",
+ "entries": 1332,
+ "uncompressed": 15449499,
  "groups": {
   "Code (dex)": {
-   "files": 3,
-   "bytes": 8194095
+   "files": 2,
+   "bytes": 4801861
   },
   "Resources": {
-   "files": 704,
-   "bytes": 2936757
+   "files": 1048,
+   "bytes": 2191198
   },
   "Other": {
-   "files": 19,
-   "bytes": 1259797
+   "files": 175,
+   "bytes": 272256
   },
   "Signing": {
-   "files": 147,
-   "bytes": 110388
+   "files": 84,
+   "bytes": 122424
   },
   "Assets": {
-   "files": 96,
-   "bytes": 68149
-  },
-  "Native libs (.so)": {
-   "files": 4,
-   "bytes": 37392
+   "files": 23,
+   "bytes": 100302
   }
  },
  "biggest": [
   [
    "classes.dex",
-   3823763
-  ],
-  [
-   "classes2.dex",
-   3787527
+   3243541
   ],
   [
    "resources.arsc",
-   2294768
+   1705636
   ],
   [
-   "org/bouncycastle/pqc/legacy/picnic/lowmcL5.bin.properties",
-   749257
+   "classes2.dex",
+   1558320
   ],
   [
-   "classes3.dex",
-   582805
+   "com/google/api/client/googleapis/google.p12",
+   76501
   ],
   [
-   "org/bouncycastle/pqc/legacy/picnic/lowmcL3.bin.properties",
-   348178
-  ],
-  [
-   "res/i5.png",
-   149904
-  ],
-  [
-   "org/bouncycastle/pqc/legacy/picnic/lowmcL1.bin.properties",
-   117380
-  ],
-  [
-   "res/_J.png",
-   84307
-  ],
-  [
-   "res/rM.png",
-   51061
-  ],
-  [
-   "assets/PublicSuffixDatabase.list",
-   42484
-  ],
-  [
-   "META-INF/CIARANG.SF",
-   39766
+   "META-INF/CERT.SF",
+   55307
   ],
   [
    "META-INF/MANIFEST.MF",
-   35699
+   52078
   ],
   [
-   "res/aY.png",
-   17404
+   "com/google/api/client/googleapis/google.jks",
+   43243
   ],
   [
-   "res/Ru.png",
-   12481
+   "okhttp3/internal/publicsuffix/publicsuffixes.gz",
+   34015
+  ],
+  [
+   "assets/help_de.html",
+   9651
+  ],
+  [
+   "assets/help_ja.html",
+   9512
+  ],
+  [
+   "assets/help_pl.html",
+   9423
+  ],
+  [
+   "assets/help_fr.html",
+   9370
+  ],
+  [
+   "assets/help_nl.html",
+   9169
+  ],
+  [
+   "assets/help_es.html",
+   9095
+  ],
+  [
+   "assets/help_pt.html",
+   8986
   ]
  ],
  "frameworks": [
   "Kotlin (runtime files present)"
  ],
- "abis": [
-  "arm64-v8a",
-  "armeabi-v7a",
-  "x86",
-  "x86_64"
- ],
- "so": [
-  "libandroidx.graphics.path.so"
- ],
+ "abis": [],
+ "so": [],
  "signing_files": [
-  "META-INF/CIARANG.SF",
-  "META-INF/CIARANG.RSA"
+  "META-INF/CERT.SF",
+  "META-INF/CERT.RSA"
  ],
- "readable_files": 551,
- "media_files": 196,
- "high_entropy_unknown": [],
+ "readable_files": 937,
+ "media_files": 315,
+ "high_entropy_unknown": [
+  [
+   "com/google/api/client/googleapis/google.p12",
+   76476,
+   8.0
+  ]
+ ],
  "top_ext": [
   [
    ".xml",
-   524
+   741
   ],
   [
    ".png",
-   183
-  ],
-  [
-   ".version",
-   110
-  ],
-  [
-   ".cvr",
-   85
-  ],
-  [
-   ".properties",
-   13
+   306
   ],
   [
    ".txt",
-   8
+   131
+  ],
+  [
+   ".version",
+   65
+  ],
+  [
+   ".properties",
+   37
+  ],
+  [
+   ".html",
+   14
   ],
   [
    ".kotlin_builtins",
    8
   ],
   [
-   ".so",
-   4
+   ".css",
+   6
   ],
   [
-   ".kotlin_module",
-   4
+   ".json",
+   6
   ],
   [
    ".dex",
-   3
+   2
   ]
  ],
  "secrets": [
   {
-   "type": "Generic secret assignment",
-   "severity": "low",
-   "where": "META-INF/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/verification.properties",
-   "value": "TRBZ…**** (26 chars)",
-   "note": "Likely a false positive unless the value is real."
+   "type": "Private key block",
+   "severity": "critical",
+   "where": "classes2.dex",
+   "value": "----…**** (27 chars)",
+   "note": "Remove from the app."
+  },
+  {
+   "type": "JWT",
+   "severity": "high",
+   "where": "classes2.dex",
+   "value": "eyJh…**** (3084 chars)",
+   "note": "Check if long-lived."
+  },
+  {
+   "type": "Google API key (AIza…)",
+   "severity": "medium",
+   "where": "resources.arsc",
+   "value": "AIza…**** (39 chars)",
+   "note": "Firebase/Google web keys are public by design, but restrict them in Cloud Console."
   }
  ],
  "hosts": [
   [
-   "logback.qos.ch",
+   "support.google.com",
+   105
+  ],
+  [
+   "youtu.be",
+   20
+  ],
+  [
+   "www.googleapis.com",
+   18
+  ],
+  [
+   "www.google.com",
+   17
+  ],
+  [
+   "play.google.com",
+   12
+  ],
+  [
+   "www.googletagmanager.com",
    10
   ],
   [
-   "keepandroidopen.org",
+   "github.com",
    9
   ],
   [
-   "f-droid.org",
+   "googleads.g.doubleclick.net",
    8
   ],
   [
-   "www.slf4j.org",
+   "drive.google.com",
    8
   ],
   [
-   "github.com",
+   "goo.gle",
    7
   ],
   [
-   "liberapay.com",
+   "atomczak.com",
+   5
+  ],
+  [
+   "firebase.google.com",
+   5
+  ],
+  [
+   "developers.google.com",
    4
   ],
   [
-   "opencollective.com",
+   "accounts.google.com",
    4
   ],
   [
-   "android.googlesource.com",
-   4
-  ],
-  [
-   "example.org",
+   "goo.gl",
    3
   ],
   [
-   "xml.org",
+   "bit.ly",
+   3
+  ],
+  [
+   "app-measurement.com",
    2
   ],
   [
-   "gitlab.com",
+   "pagead2.googlesyndication.com",
    2
+  ],
+  [
+   "google.com",
+   2
+  ],
+  [
+   "supply.inmobicdn.net",
+   2
+  ],
+  [
+   "www.inmobi.com",
+   2
+  ],
+  [
+   "g.co",
+   1
+  ],
+  [
+   "ns.adobe.com",
+   1
+  ],
+  [
+   "admob-gmats.uc.r.appspot.com",
+   1
+  ],
+  [
+   "csi.gstatic.com",
+   1
+  ],
+  [
+   "fundingchoicesmessages.google.com",
+   1
+  ],
+  [
+   "imasdk.googleapis.com",
+   1
+  ],
+  [
+   "issuetracker.google.com",
+   1
   ],
   [
    "youtrack.jetbrains.com",
-   2
+   1
   ],
   [
-   "mirror.example.org",
-   2
-  ],
-  [
-   "newpipe.net",
-   2
-  ],
-  [
-   "fdroidorg6cooksyluodepej4erfctzk7rrjpjbbr6wx24jh3lqyfwyd.onion",
-   2
-  ],
-  [
-   "dotsrccccbidkzg7oc7oj4ugxrlfbt64qebyunxbrgqhxiwj3nl6vcad.onion",
-   2
-  ],
-  [
-   "ftpfaudev4triw2vxiwzf4334e3mynz7osqgtozhbc77fixncqzbyoyd.onion",
-   2
-  ],
-  [
-   "lysator7eknrfl47rlyxvgeamrv7ucefgrrlhk7rouv3sna25asetwid.onion",
-   2
-  ],
-  [
-   "mirror.ossplanetnyou5xifr6liw5vhzwc2g2fmmlohza25wwgnnaw65ytfsad.onion",
-   2
-  ],
-  [
-   "fdroid.tetaneutral.net",
-   2
-  ],
-  [
-   "ftp.agdsn.de",
-   2
-  ],
-  [
-   "ftp.fau.de",
-   2
-  ],
-  [
-   "ftp.gwdg.de",
-   2
-  ],
-  [
-   "ftp.lysator.liu.se",
-   2
-  ],
-  [
-   "mirror.cyberbits.eu",
-   2
-  ],
-  [
-   "mirror.eu.ossplanet.net",
-   2
-  ],
-  [
-   "mirror.fcix.net",
-   2
-  ],
-  [
-   "mirror.kumi.systems",
-   2
-  ],
-  [
-   "mirror.level66.services",
-   2
-  ],
-  [
-   "mirror.ossplanet.net",
-   2
+   "169.254.169.254",
+   1
   ]
  ],
  "manifest": {
-  "package": "org.fdroid.fdroid",
+  "package": "com.atomczak.notepat",
   "versionName": null,
   "versionCode": null,
   "minSdk": null,
   "targetSdk": null,
   "permissions": [
-   "android.permission.ACCESS_LOCAL_NETWORK",
+   "android.permission.ACCESS_ADSERVICES_AD_ID",
+   "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+   "android.permission.ACCESS_ADSERVICES_TOPICS",
    "android.permission.ACCESS_NETWORK_STATE",
-   "android.permission.ACCESS_WIFI_STATE",
-   "android.permission.BLUETOOTH",
-   "android.permission.BLUETOOTH_ADMIN",
-   "android.permission.BLUETOOTH_ADVERTISE",
-   "android.permission.BLUETOOTH_CONNECT",
-   "android.permission.BLUETOOTH_SCAN",
-   "android.permission.CAMERA",
-   "android.permission.CHANGE_NETWORK_STATE",
-   "android.permission.CHANGE_WIFI_MULTICAST_STATE",
-   "android.permission.CHANGE_WIFI_STATE",
-   "android.permission.ENFORCE_UPDATE_OWNERSHIP",
    "android.permission.FOREGROUND_SERVICE",
-   "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
-   "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
    "android.permission.INTERNET",
-   "android.permission.MANAGE_EXTERNAL_STORAGE",
-   "android.permission.POST_NOTIFICATIONS",
-   "android.permission.QUERY_ALL_PACKAGES",
-   "android.permission.READ_EXTERNAL_STORAGE",
-   "android.permission.RECEIVE_BOOT_COMPLETED",
-   "android.permission.REQUEST_DELETE_PACKAGES",
-   "android.permission.REQUEST_INSTALL_PACKAGES",
-   "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+   "android.permission.USE_BIOMETRIC",
+   "android.permission.USE_FINGERPRINT",
    "android.permission.WAKE_LOCK",
-   "android.permission.WRITE_EXTERNAL_STORAGE",
-   "android.permission.WRITE_SETTINGS",
-   "org.fdroid.fdroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
-   "org.fdroid.fdroid.permission.UPDATE_REPOS"
+   "com.atomczak.notepat.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+   "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+   "com.google.android.gms.permission.AD_ID"
   ],
   "debuggable": null,
   "allowBackup": "true",
-  "cleartext": "true",
+  "cleartext": null,
   "exported": [
-   "activity: org.fdroid.ui.panic.PanicActivity",
-   "activity: org.fdroid.ui.panic.PanicResponderActivity",
-   "activity: org.fdroid.MainActivity"
+   "activity: com.atomczak.notepat.MainActivity",
+   "provider: com.atomczak.notepat.external.AtoDataProvider"
   ]
  },
  "jadx": {
-  "classes": 12488,
-  "short_name_classes": 15,
+  "classes": 11680,
+  "short_name_classes": 3543,
   "top_packages": [
    [
-    "androidx.compose",
-    4017
-   ],
-   [
-    "org.bouncycastle",
-    1776
-   ],
-   [
-    "kotlin.reflect",
-    1086
-   ],
-   [
-    "org.fdroid",
-    1082
-   ],
-   [
-    "io.ktor",
-    461
-   ],
-   [
     "com.google",
-    372
+    7823
    ],
    [
-    "kotlinx.coroutines",
-    350
+    "com.inmobi",
+    834
    ],
    [
     "androidx.core",
-    294
+    224
    ],
    [
-    "kotlinx.serialization",
-    245
+    "androidx.work",
+    180
    ],
    [
-    "ch.qos",
-    242
+    "io.reactivex",
+    178
+   ],
+   [
+    "androidx.appcompat",
+    160
+   ],
+   [
+    "kotlinx.coroutines",
+    153
+   ],
+   [
+    "androidx.room",
+    121
+   ],
+   [
+    "com.atomczak",
+    107
+   ],
+   [
+    "Y2",
+    73
    ]
   ]
  }
